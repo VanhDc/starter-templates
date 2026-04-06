@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<title>ANVIL — Championship Motorsport Racing</title>
+<meta name="description" content="Anvil Racing is an elite motorsport team engineering machines that break records. Precision. Speed. Legacy."/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<meta property="og:title" content="ANVIL — Championship Motorsport Racing"/>
+<meta property="og:description" content="Engineering machines that break records. Precision. Speed. Legacy."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@300;400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<script src="https://code.iconify.design/3/3.1.0/iconify.min.js"></script>
+<style>
+:root {
+  --bg: #0A0C12;
+  --surface: #14181E;
+  --text: #EEF2F9;
+  --text-dim: #B8BCC6;
+  --muted: #999EA6;
+  --accent: #F90000;
+  --accent-glow: rgba(249, 0, 0, 0.15);
+  --border: rgba(238, 242, 249, 0.08);
+  --font-heading: 'Space Grotesk', system-ui, sans-serif;
+  --font-mono: 'Geist Mono', 'SF Mono', monospace;
+}
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scrollbar-width: none; -webkit-font-smoothing: antialiased; }
+html::-webkit-scrollbar { width: 0 !important; height: 0 !important; }
+html.lenis { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto; }
+.lenis.lenis-stopped { overflow: hidden; }
+body { font-family: var(--font-mono); font-weight: 400; color: var(--text); background: var(--bg); line-height: 1.5; overflow-x: hidden; font-size: 14px; }
+a { color: inherit; text-decoration: none; }
+img { display: block; max-width: 100%; height: auto; }
+button { font: inherit; border: none; background: none; cursor: pointer; color: inherit; }
+body::before { content: ''; position: fixed; inset: 0; z-index: 9999; pointer-events: none; opacity: 0.03; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); background-repeat: repeat; background-size: 256px; }
+
+/* PRELOADER */
+.preloader { position: fixed; inset: 0; z-index: 10000; display: flex; align-items: center; justify-content: center; background: var(--bg); backdrop-filter: blur(30px); }
+.preloader-icon { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 48px; height: 48px; }
+.preloader-icon svg { width: 100%; height: 100%; }
+.preloader-img-block { position: absolute; right: 32px; top: 0; height: 200%; display: flex; flex-direction: column; }
+.preloader-percent { position: absolute; bottom: 32px; left: 32px; font-size: 0.75rem; font-weight: 500; letter-spacing: 0.015rem; }
+.preloader .shadow-top { position: absolute; top: 0; left: 0; right: 0; height: 120px; background: linear-gradient(to bottom, var(--bg), transparent); z-index: 1; }
+.preloader .shadow-bot { position: absolute; bottom: 0; left: 0; right: 0; height: 120px; background: linear-gradient(to top, var(--bg), transparent); z-index: 1; }
+
+/* HEADER */
+.header { position: fixed; top: 0; left: 0; right: 0; z-index: 100; padding: 16px 32px; display: flex; align-items: center; justify-content: space-between; }
+.header-left { display: flex; align-items: center; gap: 40px; }
+.header-logo { display: flex; align-items: center; gap: 10px; font-family: var(--font-heading); font-weight: 700; font-size: 1.1rem; letter-spacing: 0.08em; text-transform: uppercase; }
+.header-logo-mark { width: 32px; height: 32px; background: var(--accent); display: flex; align-items: center; justify-content: center; clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%); }
+.header-logo-mark .iconify { font-size: 16px; color: #fff; }
+.header-nav { display: flex; gap: 24px; }
+.header-nav a { font-size: 0.75rem; font-weight: 500; letter-spacing: 0.015rem; text-transform: uppercase; color: var(--muted); transition: color 0.3s ease; }
+.header-nav a:hover { color: var(--text); }
+.header-right { display: flex; align-items: center; gap: 20px; }
+.night-mode-btn { display: flex; align-items: center; gap: 8px; font-size: 0.75rem; font-weight: 500; letter-spacing: 0.015rem; color: var(--muted); cursor: pointer; }
+.plus-wrap { position: relative; width: 12px; height: 12px; }
+.plus-wrap-line { position: absolute; background: var(--muted); transition: transform 0.3s ease; }
+.plus-wrap-line-1 { width: 12px; height: 1px; top: 50%; left: 0; transform: translateY(-50%); }
+.plus-wrap-line-2 { width: 1px; height: 12px; left: 50%; top: 0; transform: translateX(-50%) rotateZ(90deg); }
+.join-btn { display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; border: 1px solid rgba(238,242,249,0.16); font-size: 0.75rem; font-weight: 500; letter-spacing: 0.015rem; text-transform: uppercase; color: var(--text); transition: all 0.3s ease; }
+.join-btn:hover { border-color: var(--accent); color: var(--accent); }
+.join-btn svg { width: 12px; height: 12px; }
+
+/* HERO */
+.hero-section { position: relative; width: 100%; height: 100vh; overflow: hidden; background: var(--bg); }
+.hero-bg { position: absolute; inset: 0; z-index: 0; }
+.hero-bg img { width: 100%; height: 100%; object-fit: cover; filter: brightness(0.75) saturate(1.1); }
+.hero-bg::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(10,12,18,0.1) 0%, rgba(10,12,18,0.3) 60%, var(--bg) 100%); }
+.tracking-area { position: absolute; inset: 0; z-index: 5; cursor: none; }
+.custom-cursor { position: absolute; pointer-events: none; z-index: 10; opacity: 0; }
+.line-vertical { position: absolute; width: 1px; height: 40px; background: var(--text); left: 50%; top: -20px; transform: translateX(-50%); opacity: 0.5; }
+.line-horizontal { position: absolute; width: 40px; height: 1px; background: var(--text); top: 50%; left: -20px; transform: translateY(-50%); opacity: 0.5; }
+.cursor-dot { position: absolute; width: 4px; height: 4px; background: var(--accent); border-radius: 50%; top: -2px; left: -2px; }
+.coords { position: absolute; top: 24px; left: 8px; font-size: 0.65rem; font-weight: 400; letter-spacing: 0.02rem; color: var(--muted); white-space: nowrap; }
+.hero-wrapper { position: relative; z-index: 3; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; padding: 0 32px 48px; }
+.hero-bottom { display: flex; justify-content: space-between; align-items: flex-end; }
+.hero-label { display: flex; align-items: center; gap: 8px; margin-bottom: 16px; }
+.red-sq { width: 8px; height: 8px; background: var(--accent); animation: fadeBlink 1s linear infinite; }
+@keyframes fadeBlink { 0% { opacity: 1; } 50% { opacity: 0; } 100% { opacity: 1; } }
+.hero-label-text { font-size: 0.72rem; font-weight: 500; letter-spacing: 0.015rem; text-transform: uppercase; color: var(--muted); }
+.hero-heading-wrapper { overflow: hidden; }
+.hero-heading { font-family: var(--font-heading); font-weight: 700; font-size: clamp(3rem, 8vw, 7rem); line-height: 0.95; letter-spacing: -0.03em; text-transform: uppercase; }
+.hero-heading.accent { color: var(--accent); }
+.hero-heading-icon { display: inline-block; width: 0.7em; height: 0.7em; vertical-align: middle; margin-right: 0.15em; }
+.scroll-indicator { display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 0.65rem; font-weight: 500; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); }
+.scroll-indicator::after { content: ''; width: 1px; height: 32px; background: linear-gradient(to bottom, var(--muted), transparent); }
+.square-grid { position: absolute; inset: 0; z-index: 4; display: grid; grid-template-columns: repeat(30, 1fr); grid-template-rows: repeat(17, 1fr); pointer-events: none; }
+.square { background: var(--bg); aspect-ratio: 1/1; opacity: 0; }
+
+/* ABOUT / SPOTLIGHT */
+.about-section { position: relative; min-height: 100vh; overflow: hidden; }
+#spotlight-section { position: absolute; inset: 0; background-color: var(--surface); background-image: radial-gradient(circle 400px at var(--mouse-x) var(--mouse-y), rgba(255,255,255,0.12) 0%, transparent 100%); background-repeat: no-repeat; background-attachment: fixed; }
+.about-bg-pattern { position: absolute; inset: 0; background-image: radial-gradient(circle 1px at center, rgba(255,255,255,0.08) 1px, transparent 1px); background-size: 24px 24px; opacity: 0.4; }
+.mask-area { position: relative; z-index: 2; padding: 120px 32px; }
+.about-wrapper { max-width: 1200px; margin: 0 auto; }
+.section-label { display: flex; align-items: center; gap: 8px; font-size: 0.72rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 48px; }
+.about-heading-sm { font-family: var(--font-heading); font-weight: 400; font-size: 1.4rem; color: var(--text-dim); margin-bottom: 8px; }
+.about-heading-lg { font-family: var(--font-heading); font-weight: 700; font-size: clamp(2rem, 4vw, 3.5rem); line-height: 1.1; letter-spacing: -0.02em; text-transform: uppercase; margin-bottom: 48px; }
+.text-accent { color: var(--accent); }
+.about-text { max-width: 520px; font-size: 0.82rem; line-height: 1.7; color: var(--text-dim); }
+.about-stats { display: flex; gap: 48px; margin-top: 48px; }
+.about-stat-val { font-family: var(--font-heading); font-weight: 700; font-size: 2.4rem; line-height: 1; }
+.about-stat-label { font-size: 0.65rem; font-weight: 500; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); margin-top: 4px; }
+.dots { position: absolute; inset: 0; background: radial-gradient(circle, rgba(255,255,255,0.6) 2px, transparent 2px); background-size: 32px 32px; mask-image: radial-gradient(circle at var(--mx) var(--my), rgba(255,255,255,1) 0%, rgba(255,255,255,1) 10%, rgba(255,255,255,0) 16%); mask-repeat: no-repeat; opacity: 0; transition: opacity 0.3s ease; pointer-events: none; }
+#cursor-main { width: 390px; height: 390px; position: absolute; border-radius: 50%; pointer-events: none; background: radial-gradient(circle, rgba(249,0,0,0.3) 0%, rgba(249,0,0,0.1) 20%, rgba(249,0,0,0) 60%); filter: blur(1px); transform: translate(-50%,-50%); transition: left 0.1s ease-out, top 0.1s ease-out; }
+.trail { width: 390px; height: 390px; position: absolute; border-radius: 50%; pointer-events: none; background: radial-gradient(circle, rgba(249,0,0,0.2) 0%, rgba(249,0,0,0.1) 20%, rgba(249,0,0,0) 60%); filter: blur(1px); transform: translate(-50%,-50%); transition: transform 0.7s ease-out, opacity 0.7s ease-out; }
+
+/* VALUES */
+.values-section { position: relative; padding: 120px 32px; background: var(--bg); }
+.values-wrapper { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 80px; }
+.values-left-heading { font-family: var(--font-heading); font-weight: 300; font-size: clamp(2rem, 3.5vw, 3rem); line-height: 1.2; letter-spacing: -0.02em; }
+.values-right { display: flex; flex-direction: column; gap: 80px; }
+.values-card-num { font-size: 0.72rem; font-weight: 500; letter-spacing: 0.05em; color: var(--muted); margin-bottom: 16px; }
+.values-card h3 { font-family: var(--font-heading); font-weight: 600; font-size: 1.6rem; text-transform: uppercase; letter-spacing: -0.01em; margin-bottom: 12px; }
+.values-card p { font-size: 0.82rem; line-height: 1.7; color: var(--text-dim); max-width: 420px; }
+.values-card-img { width: 100%; max-width: 420px; margin-top: 24px; border-radius: 4px; overflow: hidden; position: relative; }
+.values-card-img img { width: 100%; height: auto; filter: saturate(0.8) contrast(1.1); }
+.values-card-img::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 40%; background: linear-gradient(to bottom, transparent, var(--bg)); }
+.red-flow { opacity: 0; transition: opacity 0.3s ease; }
+
+/* GOAL */
+.goal-section { position: relative; height: 100vh; display: flex; align-items: center; justify-content: center; overflow: hidden; background: var(--bg); }
+.goal-heading-block { text-align: center; position: relative; }
+.goal-word { font-family: var(--font-heading); font-weight: 700; font-size: clamp(4rem, 12vw, 10rem); line-height: 0.95; letter-spacing: -0.04em; text-transform: uppercase; display: block; opacity: 0; transform: translateY(60px); transition: all 0.8s cubic-bezier(0.215, 0.61, 0.355, 1); }
+.goal-word.visible { opacity: 1; transform: translateY(0); }
+.goal-word.accent-word { color: var(--accent); }
+.goal-crosshair { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); width: 120px; height: 120px; opacity: 0; transition: opacity 1s cubic-bezier(0.215, 0.61, 0.355, 1); pointer-events: none; }
+.goal-crosshair.visible { opacity: 1; }
+.goal-crosshair-line { position: absolute; background: var(--accent); }
+.goal-crosshair-line.h { width: 100%; height: 1px; top: 50%; transform: translateY(-50%); }
+.goal-crosshair-line.v { width: 1px; height: 100%; left: 50%; transform: translateX(-50%); }
+.goal-sub { position: absolute; bottom: -60px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 8px; white-space: nowrap; }
+.goal-sub-text { font-size: 0.72rem; font-weight: 500; letter-spacing: 0.05em; text-transform: uppercase; color: var(--text-dim); }
+
+/* SHOWCASE */
+.showcase-section { position: relative; height: 100vh; overflow: hidden; background: var(--surface); }
+.showcase-img { position: absolute; inset: 0; }
+.showcase-img img { width: 100%; height: 100%; object-fit: cover; filter: brightness(0.6) saturate(0.7); }
+.showcase-img::after { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at center, transparent 30%, var(--surface) 80%); }
+.showcase-overlay { position: relative; z-index: 2; height: 100%; display: flex; flex-direction: column; justify-content: center; padding: 0 32px; }
+.showcase-crosshair { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); z-index: 3; width: 80vw; height: 60vh; }
+.showcase-crosshair-line-h, .showcase-crosshair-line-v { position: absolute; background: rgba(238,242,249,0.3); transition: all 1s cubic-bezier(0.215, 0.61, 0.355, 1); }
+.showcase-crosshair-line-h { height: 1px; width: 0; top: 50%; left: 50%; transform: translate(-50%,-50%); }
+.showcase-crosshair-line-v { width: 1px; height: 0; left: 50%; top: 50%; transform: translate(-50%,-50%); }
+.showcase-crosshair.visible .showcase-crosshair-line-h { width: 100%; }
+.showcase-crosshair.visible .showcase-crosshair-line-v { height: 100%; }
+.showcase-info { display: flex; justify-content: space-between; max-width: 1200px; margin: 0 auto; width: 100%; }
+.showcase-info-block { opacity: 0; transform: translateY(40px); transition: all 0.6s cubic-bezier(0.215, 0.61, 0.355, 1); }
+.showcase-info-block.visible { opacity: 1; transform: translateY(0); }
+.showcase-info-title { font-size: 1.1rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.02em; margin-bottom: 4px; }
+.showcase-info-desc { font-size: 0.72rem; color: var(--muted); line-height: 1.6; }
+.showcase-info-num { font-size: 0.65rem; color: var(--muted); margin-top: 8px; }
+
+/* TEAM / MARQUEE */
+.team-section { position: relative; padding: 120px 32px 0; background: var(--bg); overflow: hidden; }
+.team-content { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start; }
+.team-img-wrapper { position: relative; border-radius: 4px; overflow: hidden; }
+.team-img-wrapper img { width: 100%; height: auto; filter: saturate(0.8) contrast(1.05); }
+.team-img-wrapper::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 40%; background: linear-gradient(to bottom, transparent, var(--bg)); }
+.team-right h3 { font-family: var(--font-heading); font-weight: 700; font-size: 1.8rem; text-transform: uppercase; letter-spacing: -0.01em; margin-bottom: 20px; }
+.team-right p { font-size: 0.82rem; line-height: 1.7; color: var(--text-dim); margin-bottom: 16px; }
+.marquee-wrapper { position: relative; width: 100%; overflow: hidden; padding: 40px 0; margin-top: 80px; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+.marquee-track { display: flex; flex-wrap: nowrap; will-change: transform; }
+.marquee-item { flex: 0 0 auto; display: flex; align-items: center; gap: 32px; padding: 0 32px; font-family: var(--font-heading); font-weight: 600; font-size: clamp(1.2rem, 2.5vw, 2rem); text-transform: uppercase; letter-spacing: -0.01em; white-space: nowrap; }
+.marquee-item .sep { display: inline-block; width: 8px; height: 8px; background: var(--accent); flex-shrink: 0; }
+.marquee-item .ghost { color: rgba(238,242,249,0.15); -webkit-text-stroke: 1px rgba(238,242,249,0.15); }
+
+/* CTA */
+.cta-section { position: relative; padding: 160px 32px; background: var(--bg); text-align: center; overflow: hidden; }
+.cta-heading { font-family: var(--font-heading); font-weight: 700; font-size: clamp(2.5rem, 6vw, 5rem); line-height: 1; letter-spacing: -0.03em; text-transform: uppercase; margin-bottom: 32px; }
+.cta-text { font-size: 0.82rem; color: var(--text-dim); margin-bottom: 40px; max-width: 480px; margin-left: auto; margin-right: auto; line-height: 1.7; }
+.btn-wrapper { display: flex; justify-content: center; gap: 16px; }
+.cta-btn { display: flex; align-items: center; justify-content: center; padding: 12px 32px; border: 1px solid var(--surface); font-family: var(--font-mono); font-size: 0.75rem; font-weight: 500; letter-spacing: 0.015rem; text-transform: uppercase; cursor: pointer; overflow: hidden; transform-origin: center; }
+.cta-btn .button-text { display: inline-block; transform-origin: center; }
+.cta-filler { position: absolute; bottom: 0; left: 0; right: 0; height: 1px; background: linear-gradient(90deg, transparent, rgba(249,0,0,0.3), transparent); }
+
+/* FAQ */
+.faq-section { position: relative; padding: 120px 32px; background: var(--surface); }
+.faq-wrapper { max-width: 800px; margin: 0 auto; }
+.faq-header { margin-bottom: 60px; }
+.faq-header h2 { font-family: var(--font-heading); font-weight: 700; font-size: 2.4rem; text-transform: uppercase; letter-spacing: -0.02em; }
+.faq-item { border-top: 1px solid var(--border); cursor: pointer; }
+.faq-item:last-child { border-bottom: 1px solid var(--border); }
+.faq-question { display: flex; justify-content: space-between; align-items: center; padding: 20px 0; font-size: 0.88rem; font-weight: 500; letter-spacing: 0.01em; transition: color 0.3s ease; }
+.faq-item:hover .faq-question { color: var(--accent); }
+.faq-toggle { width: 20px; height: 20px; position: relative; flex-shrink: 0; }
+.faq-toggle::before, .faq-toggle::after { content: ''; position: absolute; background: var(--text); transition: transform 0.3s ease; }
+.faq-toggle::before { width: 12px; height: 1px; top: 50%; left: 50%; transform: translate(-50%,-50%); }
+.faq-toggle::after { width: 1px; height: 12px; top: 50%; left: 50%; transform: translate(-50%,-50%); }
+.faq-item.open .faq-toggle::after { transform: translate(-50%,-50%) rotate(90deg); }
+.faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.4s cubic-bezier(0.215, 0.61, 0.355, 1); }
+.faq-answer-inner { padding: 0 0 20px; font-size: 0.78rem; line-height: 1.7; color: var(--text-dim); max-width: 600px; }
+
+/* FOOTER */
+.footer { position: relative; padding: 80px 32px 32px; background: #111318; overflow: hidden; }
+.footer .square { background: #111318; transition: opacity 0.6s cubic-bezier(0.215, 0.61, 0.355, 1); }
+.footer-content { position: relative; z-index: 2; max-width: 1200px; margin: 0 auto; }
+.footer-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 60px; }
+.footer-logo { font-family: var(--font-heading); font-weight: 700; font-size: 2rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text); }
+.footer-links { display: flex; gap: 40px; }
+.footer-link-group h4 { font-size: 0.65rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text); margin-bottom: 12px; }
+.footer-link-group a { display: block; font-size: 0.75rem; font-weight: 400; color: var(--text-dim); margin-bottom: 6px; transition: color 0.2s ease; }
+.footer-link-group a:hover { color: var(--surface); }
+.footer-bottom { display: flex; justify-content: space-between; align-items: center; padding-top: 24px; border-top: 1px solid var(--border); }
+.footer-bottom-text { font-size: 0.7rem; font-weight: 500; color: var(--muted); letter-spacing: 0.015rem; }
+.footer-socials { display: flex; gap: 16px; }
+.footer-social { font-size: 0.72rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.015rem; color: var(--text); display: flex; align-items: center; gap: 4px; transition: opacity 0.2s; }
+.footer-social:hover { opacity: 0.7; }
+.footer-clock { font-size: 0.72rem; font-weight: 500; letter-spacing: 0.015rem; color: var(--muted); }
+.footer .square-grid { position: absolute; inset: 0; z-index: 1; display: grid; grid-template-columns: repeat(30, 1fr); grid-template-rows: repeat(17, 1fr); pointer-events: none; }
+
+@media (max-width: 991px) {
+  .header-nav { display: none; }
+  .night-mode-btn { display: none; }
+  .values-wrapper { grid-template-columns: 1fr; gap: 40px; }
+  .values-left-heading { position: static; }
+  .team-content { grid-template-columns: 1fr; }
+  .footer-links { flex-wrap: wrap; gap: 24px; }
+}
+@media (max-width: 767px) {
+  body { font-size: 13px; }
+  .header { padding: 12px 16px; }
+  .hero-wrapper { padding: 0 16px 32px; }
+  .hero-heading { font-size: clamp(2.4rem, 10vw, 4rem); }
+  .mask-area { padding: 80px 16px; }
+  .values-section { padding: 80px 16px; }
+  .team-section { padding: 80px 16px 0; }
+  .cta-section { padding: 80px 16px; }
+  .faq-section { padding: 80px 16px; }
+  .footer { padding: 48px 16px 16px; }
+  .btn-wrapper { flex-direction: column; align-items: center; }
+  .goal-word { font-size: clamp(2.5rem, 14vw, 5rem); }
+  .footer-top { flex-direction: column; gap: 32px; }
+  .footer-bottom { flex-direction: column; gap: 12px; text-align: center; }
+  .about-stats { flex-wrap: wrap; gap: 24px; }
+  .showcase-info { flex-direction: column; gap: 32px; }
+}
+</style>
+<script>document.documentElement.style.setProperty('overflow','hidden','important');history.scrollRestoration='manual';</script>
+</head>
+<body>
+
+<div class="preloader">
+  <div class="preloader-icon"><svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M24 4L44 40H4L24 4Z" stroke="#F90000" stroke-width="2" fill="none"/><path d="M24 16L32 32H16L24 16Z" fill="#F90000"/></svg></div>
+  <div class="preloader-img-block">
+    <svg width="40" height="800" viewBox="0 0 40 800" fill="none" xmlns="http://www.w3.org/2000/svg"><line x1="20" y1="0" x2="20" y2="800" stroke="rgba(238,242,249,0.1)" stroke-width="1"/><g fill="rgba(238,242,249,0.15)"><rect x="16" y="0" width="8" height="1"/><rect x="16" y="40" width="8" height="1"/><rect x="16" y="80" width="8" height="1"/><rect x="16" y="120" width="8" height="1"/><rect x="16" y="160" width="8" height="1"/><rect x="16" y="200" width="8" height="1"/><rect x="16" y="240" width="8" height="1"/><rect x="16" y="280" width="8" height="1"/><rect x="16" y="320" width="8" height="1"/><rect x="16" y="360" width="8" height="1"/><rect x="16" y="400" width="8" height="1"/><rect x="16" y="440" width="8" height="1"/><rect x="16" y="480" width="8" height="1"/><rect x="16" y="520" width="8" height="1"/><rect x="16" y="560" width="8" height="1"/><rect x="16" y="600" width="8" height="1"/><rect x="16" y="640" width="8" height="1"/><rect x="16" y="680" width="8" height="1"/><rect x="16" y="720" width="8" height="1"/><rect x="16" y="760" width="8" height="1"/></g></svg>
+    <svg width="40" height="800" viewBox="0 0 40 800" fill="none" xmlns="http://www.w3.org/2000/svg"><line x1="20" y1="0" x2="20" y2="800" stroke="rgba(238,242,249,0.1)" stroke-width="1"/><g fill="rgba(238,242,249,0.15)"><rect x="16" y="0" width="8" height="1"/><rect x="16" y="40" width="8" height="1"/><rect x="16" y="80" width="8" height="1"/><rect x="16" y="120" width="8" height="1"/><rect x="16" y="160" width="8" height="1"/><rect x="16" y="200" width="8" height="1"/><rect x="16" y="240" width="8" height="1"/><rect x="16" y="280" width="8" height="1"/><rect x="16" y="320" width="8" height="1"/><rect x="16" y="360" width="8" height="1"/><rect x="16" y="400" width="8" height="1"/><rect x="16" y="440" width="8" height="1"/><rect x="16" y="480" width="8" height="1"/><rect x="16" y="520" width="8" height="1"/><rect x="16" y="560" width="8" height="1"/><rect x="16" y="600" width="8" height="1"/><rect x="16" y="640" width="8" height="1"/><rect x="16" y="680" width="8" height="1"/><rect x="16" y="720" width="8" height="1"/><rect x="16" y="760" width="8" height="1"/></g></svg>
+  </div>
+  <div class="preloader-percent"><span class="percent-val">0</span> %</div>
+  <div class="shadow-top"></div>
+  <div class="shadow-bot"></div>
+</div>
+
+<header class="header">
+  <div class="header-left">
+    <a href="#" class="header-logo"><div class="header-logo-mark"><span class="iconify" data-icon="lucide:triangle" data-width="16"></span></div>ANVIL</a>
+    <nav class="header-nav"><a href="#about">About Us</a><a href="#values">Philosophy</a><a href="#goal">Our Season</a><a href="#faq">FAQ</a></nav>
+  </div>
+  <div class="header-right">
+    <div class="night-mode-btn"><span>night mode</span><div class="plus-wrap"><div class="plus-wrap-line plus-wrap-line-1"></div><div class="plus-wrap-line plus-wrap-line-2"></div></div></div>
+    <a href="#cta" class="join-btn"><span>Apply Now</span><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M4.16 4.4V3.5L8.5 3.5V7.84H7.6V5.03L4.13 8.5L3.5 7.87L6.97 4.4H4.16Z" fill="currentColor"/></svg></a>
+  </div>
+</header>
+
+<section id="hero" class="hero-section">
+  <div class="hero-bg"><img src="images/hero.jpg" alt="Racing car on track"/></div>
+  <div class="tracking-area"><div class="custom-cursor"><div class="line-vertical"></div><div class="line-horizontal"></div><div class="cursor-dot"></div><div class="coords"><div class="coord-x">X: <span class="coords-x-val">0000</span></div><div class="coord-y">Y: <span class="coords-y-val">0000</span></div></div></div></div>
+  <div class="hero-wrapper"><div class="hero-bottom"><div class="hero-left"><div class="hero-label"><div class="red-sq"></div><span class="hero-label-text">Championship Motorsport Team</span></div><div class="hero-heading-wrapper"><h1 class="hero-heading">Forged In</h1></div><div class="hero-heading-wrapper"><h1 class="hero-heading accent"><svg class="hero-heading-icon" viewBox="0 0 48 48" fill="none"><path d="M24 4L44 40H4L24 4Z" fill="#F90000"/></svg>Speed</h1></div></div><div class="hero-right"><div class="scroll-indicator"><span>++</span><span>scroll</span></div></div></div></div>
+  <div class="square-grid" id="hero-grid"></div>
+</section>
+
+<section id="about" class="about-section">
+  <div id="spotlight-section"></div>
+  <div class="about-bg-pattern"></div>
+  <div class="mask-area">
+    <div class="about-wrapper">
+      <div class="section-label">[ About Us ]</div>
+      <div class="about-heading-sm">Who are we?</div>
+      <h2 class="about-heading-lg">WE ENGINEER <span class="text-accent">SPEED,</span><br/>CHASING MILLISECONDS<br/>TO THE FINISH LINE</h2>
+      <div class="about-text">Anvil Racing is a championship motorsport team born from the conviction that the difference between winning and losing lives in the thousandths of a second. Our engineers, drivers, and strategists work as one machine — relentless, precise, and uncompromising in the pursuit of the podium.</div>
+      <div class="about-stats"><div><div class="about-stat-val">14</div><div class="about-stat-label">Race Wins</div></div><div><div class="about-stat-val">3</div><div class="about-stat-label">Championships</div></div><div><div class="about-stat-val">0.003s</div><div class="about-stat-label">Fastest Pit Stop</div></div></div>
+    </div>
+    <div class="dots"></div>
+    <div id="cursor-main"></div>
+  </div>
+</section>
+
+<section id="values" class="values-section">
+  <div class="values-wrapper">
+    <div class="values-left" style="position:sticky;top:120px;align-self:start">
+      <div class="section-label"><div class="red-sq"></div><span>Guiding Principles</span></div>
+      <div class="values-left-heading">Our Racing<br/>Philosophy</div>
+      <p style="font-size:0.82rem;line-height:1.7;color:var(--text-dim);margin-top:32px;max-width:380px">Three pillars define how we approach every race weekend, every design decision, and every tenth of a second on the stopwatch.</p>
+      <div style="margin-top:40px">
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px"><div style="width:32px;height:1px;background:var(--accent)"></div><span style="font-size:0.68rem;font-weight:500;letter-spacing:0.06em;text-transform:uppercase;color:var(--muted)">Est. 2018</span></div>
+        <div style="display:flex;gap:32px">
+          <div><div style="font-family:var(--font-heading);font-weight:700;font-size:1.6rem">120+</div><div style="font-size:0.65rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.04em;margin-top:2px">Engineers</div></div>
+          <div><div style="font-family:var(--font-heading);font-weight:700;font-size:1.6rem">2</div><div style="font-size:0.65rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.04em;margin-top:2px">Drivers</div></div>
+          <div><div style="font-family:var(--font-heading);font-weight:700;font-size:1.6rem">1</div><div style="font-size:0.65rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.04em;margin-top:2px">Mission</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="values-right">
+      <div class="values-card"><div class="values-card-num">[01]</div><h3>Precision</h3><p>Every component is measured to the micron. Every pit stop choreographed to the millisecond. We don't accept approximation — we demand exactness from machine and human alike.</p><div class="values-card-img"><img src="images/precision.jpg" alt="Engineering precision"/></div></div>
+      <div class="values-card"><div class="values-card-num">[02]</div><h3>Strategy</h3><p>Data-driven decisions made at 300 km/h. Our race engineers process thousands of telemetry points per second, turning raw data into split-second tactical advantage on every corner.</p><div class="values-card-img"><img src="images/strategy.jpg" alt="Race strategy"/></div></div>
+      <div class="values-card"><div class="values-card-num">[03]</div><h3>Legacy</h3><p>We're not building a team. We're building a dynasty. Every race adds to our story — a lineage of drivers, engineers, and victories that spans generations of motorsport excellence.</p><div class="values-card-img"><img src="images/legacy.jpg" alt="Racing legacy"/></div></div>
+    </div>
+  </div>
+</section>
+
+
+<section class="stats-section" style="position:relative;padding:100px 32px;background:var(--bg);border-top:1px solid var(--border);border-bottom:1px solid var(--border)">
+  <div style="max-width:1200px;margin:0 auto">
+    <div class="section-label"><div class="red-sq"></div><span>2026 Season</span></div>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:32px;margin-top:40px">
+      <div style="padding:32px;background:var(--surface);border:1px solid var(--border);border-radius:4px">
+        <div style="font-family:var(--font-heading);font-weight:700;font-size:2.8rem;line-height:1;color:var(--accent)">P1</div>
+        <div style="font-size:0.88rem;font-weight:500;margin-top:8px">Constructor Standing</div>
+        <div style="font-size:0.72rem;color:var(--muted);margin-top:4px">After 6 rounds</div>
+      </div>
+      <div style="padding:32px;background:var(--surface);border:1px solid var(--border);border-radius:4px">
+        <div style="font-family:var(--font-heading);font-weight:700;font-size:2.8rem;line-height:1">247</div>
+        <div style="font-size:0.88rem;font-weight:500;margin-top:8px">Points Scored</div>
+        <div style="font-size:0.72rem;color:var(--muted);margin-top:4px">+38 ahead of P2</div>
+      </div>
+      <div style="padding:32px;background:var(--surface);border:1px solid var(--border);border-radius:4px">
+        <div style="font-family:var(--font-heading);font-weight:700;font-size:2.8rem;line-height:1">4</div>
+        <div style="font-size:0.88rem;font-weight:500;margin-top:8px">Race Victories</div>
+        <div style="font-size:0.72rem;color:var(--muted);margin-top:4px">2 consecutive 1-2 finishes</div>
+      </div>
+      <div style="padding:32px;background:var(--surface);border:1px solid var(--border);border-radius:4px">
+        <div style="font-family:var(--font-heading);font-weight:700;font-size:2.8rem;line-height:1;color:var(--accent)">1:28.3</div>
+        <div style="font-size:0.88rem;font-weight:500;margin-top:8px">Fastest Lap Record</div>
+        <div style="font-size:0.72rem;color:var(--muted);margin-top:4px">Circuit de Barcelona</div>
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:32px">
+      <div style="padding:32px;background:var(--surface);border:1px solid var(--border);border-radius:4px">
+        <div style="font-size:0.72rem;font-weight:500;letter-spacing:0.05em;text-transform:uppercase;color:var(--muted);margin-bottom:16px">Next Race</div>
+        <div style="font-family:var(--font-heading);font-weight:600;font-size:1.4rem;margin-bottom:4px">Grand Prix de Monaco</div>
+        <div style="font-size:0.78rem;color:var(--text-dim)">Round 7 &mdash; May 25, 2026 &middot; Monte Carlo</div>
+      </div>
+      <div style="padding:32px;background:var(--surface);border:1px solid var(--border);border-radius:4px">
+        <div style="font-size:0.72rem;font-weight:500;letter-spacing:0.05em;text-transform:uppercase;color:var(--muted);margin-bottom:16px">Driver Standings</div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><span style="font-weight:500">M. Hartley</span><span style="font-family:var(--font-heading);font-weight:700;color:var(--accent)">P2 &mdash; 142 pts</span></div>
+        <div style="display:flex;justify-content:space-between;align-items:center"><span style="font-weight:500">K. Tanaka</span><span style="font-family:var(--font-heading);font-weight:700">P4 &mdash; 105 pts</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="goal" class="goal-section">
+  <div class="goal-heading-block">
+    <div class="goal-word" data-delay="0">Our</div>
+    <div class="goal-word" data-delay="150">Singular</div>
+    <div class="goal-word accent-word" data-delay="300">Target</div>
+    <div class="goal-crosshair"><div class="goal-crosshair-line h"></div><div class="goal-crosshair-line v"></div></div>
+    <div class="goal-sub"><div class="red-sq"></div><span class="goal-sub-text">World Championship 2026 — Every point, every lap, every second counts.</span></div>
+  </div>
+</section>
+
+<section id="showcase" class="showcase-section">
+  <div class="showcase-img"><img src="images/car.jpg" alt="Anvil racing car"/></div>
+  <div class="showcase-crosshair"><div class="showcase-crosshair-line-h"></div><div class="showcase-crosshair-line-v"></div></div>
+  <div class="showcase-overlay"><div class="showcase-info">
+    <div class="showcase-info-block" data-delay="0"><div class="showcase-info-title">AN-26 Prototype</div><div class="showcase-info-desc">Carbon fiber monocoque<br/>Twin-turbo hybrid V6</div><div class="showcase-info-num">01 / 02</div></div>
+    <div class="showcase-info-block" data-delay="400"><div class="showcase-info-title">Performance</div><div class="showcase-info-desc">1,020 HP combined output<br/>0–200 km/h in 4.2 seconds</div><div class="showcase-info-num">02 / 02</div></div>
+  </div></div>
+</section>
+
+<section id="team" class="team-section">
+  <div class="team-content">
+    <div class="team-img-wrapper"><img src="images/team.jpg" alt="Anvil racing team"/></div>
+    <div class="team-right">
+      <div class="section-label"><div class="red-sq"></div><span>The Organization</span></div>
+      <h3>Anvil Motorsport<br/>Racing Division</h3>
+      <p>Founded in 2018, Anvil Racing brings together 120+ engineers, aerodynamicists, data scientists, and two championship-caliber drivers — all united by an obsessive pursuit of speed.</p>
+      <p>Our technical campus in Oxfordshire houses wind tunnels, simulation rigs, and one of the most advanced composite fabrication facilities in motorsport.</p>
+      <a href="#cta" class="join-btn" style="margin-top:24px"><span>Join Us</span><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M4.16 4.4V3.5L8.5 3.5V7.84H7.6V5.03L4.13 8.5L3.5 7.87L6.97 4.4H4.16Z" fill="currentColor"/></svg></a>
+    </div>
+  </div>
+  <div class="marquee-wrapper"><div class="marquee-track" id="marquee-track"><div class="marquee-item"><span>14 Race Wins</span><span class="sep"></span><span class="ghost">3 Championships</span><span class="sep"></span><span>42 Podiums</span><span class="sep"></span><span class="ghost">8 Pole Positions</span><span class="sep"></span><span>1,020 HP</span><span class="sep"></span><span class="ghost">120+ Engineers</span><span class="sep"></span><span>0.003s Fastest Pit</span><span class="sep"></span></div></div></div>
+</section>
+
+<section id="cta" class="cta-section">
+  <div class="cta-heading">Be the one who<br/><span class="text-accent">drives the future</span></div>
+  <div class="cta-text">Choose the path that matches your expertise and become part of the Anvil Racing program.</div>
+  <div class="btn-wrapper">
+    <a id="engineer-btn" href="#" class="cta-btn"><span class="button-text">Join as Engineer</span></a>
+    <a id="driver-btn" href="#" class="cta-btn"><span class="button-text">Join as Driver</span></a>
+  </div>
+  <div class="cta-filler"></div>
+</section>
+
+<section id="faq" class="faq-section">
+  <div class="faq-wrapper">
+    <div class="faq-header"><div class="section-label"><div class="red-sq"></div><span>Questions</span></div><h2>FAQ</h2></div>
+    <div class="faq-item"><div class="faq-question"><span>What positions are currently open at Anvil Racing?</span><div class="faq-toggle"></div></div><div class="faq-answer"><div class="faq-answer-inner">We're actively recruiting aerodynamicists, race strategy engineers, composite technicians, and data analysts. Driver positions open through our junior academy program.</div></div></div>
+    <div class="faq-item"><div class="faq-question"><span>Where is the Anvil Racing headquarters?</span><div class="faq-toggle"></div></div><div class="faq-answer"><div class="faq-answer-inner">Our main technical campus is located in Oxfordshire, United Kingdom, with satellite offices for logistics near key circuits. The facility includes wind tunnels, simulation rooms, and our composite manufacturing center.</div></div></div>
+    <div class="faq-item"><div class="faq-question"><span>How does your driver development program work?</span><div class="faq-toggle"></div></div><div class="faq-answer"><div class="faq-answer-inner">The Anvil Junior Academy identifies talent from karting through Formula 4 and Formula 3. Selected drivers receive simulator access, engineering support, physical training, and mentorship from our senior drivers.</div></div></div>
+    <div class="faq-item"><div class="faq-question"><span>Can I visit the factory or attend a race as a guest?</span><div class="faq-toggle"></div></div><div class="faq-answer"><div class="faq-answer-inner">Factory tours are available for corporate partners and select fan events throughout the season. Race hospitality packages include paddock access, garage tours, and strategy briefings with our engineers.</div></div></div>
+    <div class="faq-item"><div class="faq-question"><span>What makes Anvil Racing different from other teams?</span><div class="faq-toggle"></div></div><div class="faq-answer"><div class="faq-answer-inner">Our vertical integration. We design, simulate, fabricate, and assemble everything in-house. This gives us an iterative speed that larger teams can't match — concept to track-tested component in days, not weeks.</div></div></div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="square-grid" id="footer-grid"></div>
+  <div class="footer-content">
+    <div class="footer-top">
+      <div class="footer-logo">ANVIL</div>
+      <div class="footer-links">
+        <div class="footer-link-group"><h4>Contact</h4><a href="#">info@anvilracing.com</a><a href="#">careers@anvilracing.com</a></div>
+        <div class="footer-link-group"><h4>Partnerships</h4><a href="#">Sponsorship</a><a href="#">Technical Partners</a></div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-bottom-text">© <span id="footer-year"></span> ANVIL RACING. All rights reserved.</div>
+      <div class="footer-socials"><a href="#" class="footer-social">Instagram <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M4.16 4.4V3.5L8.5 3.5V7.84H7.6V5.03L4.13 8.5L3.5 7.87L6.97 4.4H4.16Z" fill="currentColor"/></svg></a><a href="#" class="footer-social">YouTube <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M4.16 4.4V3.5L8.5 3.5V7.84H7.6V5.03L4.13 8.5L3.5 7.87L6.97 4.4H4.16Z" fill="currentColor"/></svg></a></div>
+      <div class="footer-clock" id="footer-clock"></div>
+    </div>
+  </div>
+</footer>
+
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="https://unpkg.com/gsap@3.12.2/dist/gsap.min.js"></script>
+<script src="https://unpkg.com/gsap@3.12.2/dist/ScrollTrigger.min.js"></script>
+<script>
+/* PRELOADER */
+document.addEventListener("DOMContentLoaded",()=>{const p=document.querySelector(".preloader"),ib=document.querySelector(".preloader-img-block"),pe=document.querySelector(".percent-val");const st=performance.now(),dur=2500,imgD=1900,pctD=1900;function anim(now){const el=now-st,t=Math.min(el/dur,1);p.style.backdropFilter=`blur(${30*(1-t)}px)`;if(el>=2000){const f=(el-2000)/500;p.style.opacity=String(1-Math.min(f,1))}if(el<=imgD)ib.style.transform=`translateY(${-75*(el/imgD)}%)`;else ib.style.transform='translateY(-75%)';if(el<=pctD)pe.textContent=Math.round((el/pctD)*100);else pe.textContent=100;if(el<dur)requestAnimationFrame(anim);else{p.style.display="none";document.documentElement.style.removeProperty('overflow')}}requestAnimationFrame(anim)});
+
+/* LENIS */
+const lenis=new Lenis({duration:1.2,easing:t=>Math.min(1,1.001-Math.pow(2,-10*t)),smooth:true});function raf(time){lenis.raf(time);requestAnimationFrame(raf)}requestAnimationFrame(raf);
+
+/* GSAP */
+gsap.registerPlugin(ScrollTrigger);
+
+/* GRID SQUARE REVEAL */
+const cols=30,rows=17;
+function createGrid(sel){const g=document.querySelector(sel);if(!g)return;for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){const s=document.createElement('div');s.className='square';s.dataset.row=r;s.dataset.col=c;g.appendChild(s)}}
+function setupGridAnim(secSel,gridSel){const sq=document.querySelectorAll(`${gridSel} .square`);const sd=Array.from(sq).map(s=>{const r=+s.dataset.row,c=+s.dataset.col;return{el:s,p:(rows-1-r)*50+Math.random()*300+Math.sin(c*0.3)*30}});sd.sort((a,b)=>a.p-b.p);ScrollTrigger.create({trigger:secSel,start:secSel==='#hero'?'top top':'top bottom',end:'bottom top',scrub:1,onUpdate(self){const pr=self.progress,vc=Math.floor(sd.length*pr);sd.forEach((d,i)=>{gsap.to(d.el,{opacity:i<vc?1:0,duration:0.5,ease:"power2.out"})})}})}
+function initFooterGrid(cSel,endOff){const c=document.querySelector(cSel);if(!c)return;const cells=Array.from(c.querySelectorAll('.square')).map(s=>{const r=+s.dataset.row,co=+s.dataset.col;return{n:s,sc:(16-r)*50+Math.random()*300+Math.sin(co*0.3)*30}});cells.sort((a,b)=>a.sc-b.sc);function hs(){const b=c.getBoundingClientRect(),wh=window.innerHeight;let pr=Math.min(Math.max((wh-b.top)/wh,0),1);pr=Math.min(pr/endOff,1);const vc=Math.floor(cells.length*pr);cells.forEach((info,i)=>{info.n.style.opacity=i<vc?1:0})}window.addEventListener('scroll',hs);window.addEventListener('resize',hs);hs()}
+document.addEventListener('DOMContentLoaded',()=>{createGrid('#hero-grid');setupGridAnim('#hero','#hero-grid');createGrid('#footer-grid');initFooterGrid('.footer',0.98)});
+
+/* CROSSHAIR CURSOR */
+document.addEventListener('DOMContentLoaded',()=>{const a=document.querySelector('.tracking-area'),cu=document.querySelector('.custom-cursor'),xv=document.querySelector('.coords-x-val'),yv=document.querySelector('.coords-y-val');if(!a||!cu)return;a.addEventListener('mousemove',e=>{cu.style.left=e.clientX+'px';cu.style.top=e.clientY+'px';xv.textContent=String(e.clientX).padStart(4,'0');yv.textContent=String(e.clientY).padStart(4,'0')});a.addEventListener('mouseenter',()=>cu.style.opacity='1');a.addEventListener('mouseleave',()=>cu.style.opacity='0')});
+
+/* SPOTLIGHT */
+document.addEventListener('DOMContentLoaded',()=>{const s=document.getElementById('spotlight-section');if(!s)return;s.addEventListener('mousemove',e=>{s.style.setProperty('--mouse-x',e.clientX+'px');s.style.setProperty('--mouse-y',e.clientY+'px')})});
+
+/* CURSOR TRAIL + DOTS */
+document.addEventListener("DOMContentLoaded",()=>{const a=document.querySelector('.mask-area'),mc=document.getElementById('cursor-main'),d=document.querySelector('.dots');if(!a||!mc||!d)return;let r=a.getBoundingClientRect(),tx=r.width/2,ty=r.height/2,x=tx,y=ty,ins=false,it=null;a.addEventListener('mouseenter',()=>{ins=true});a.addEventListener('mouseleave',()=>{ins=false;d.style.opacity='0'});a.addEventListener('mousemove',e=>{r=a.getBoundingClientRect();tx=e.clientX-r.left;ty=e.clientY-r.top;d.style.opacity='0.19';clearTimeout(it);it=setTimeout(()=>{d.style.opacity='0'},120);if(!ins)return;const t=document.createElement('div');t.className='trail';t.style.left=tx+'px';t.style.top=ty+'px';a.appendChild(t);setTimeout(()=>{t.style.transform='translate(-50%,-50%) scale(0.6)';t.style.opacity='0';setTimeout(()=>t.remove(),700)},10)});function ac(){x+=(tx-x)*0.15;y+=(ty-y)*0.15;mc.style.left=x+'px';mc.style.top=y+'px';if(ins){d.style.setProperty('--mx',x+'px');d.style.setProperty('--my',y+'px')}requestAnimationFrame(ac)}ac()});
+
+/* NIGHT MODE */
+document.addEventListener("DOMContentLoaded",()=>{const b=document.querySelector(".night-mode-btn");if(!b)return;let a=false;b.addEventListener("click",()=>{a=!a;const l=b.querySelector(".plus-wrap-line-2");if(l)l.style.transform=a?"translateX(-50%) rotateZ(0deg)":"translateX(-50%) rotateZ(90deg)";document.querySelectorAll(".red-flow").forEach(e=>{e.style.opacity=a?"1":"0"})})});
+
+/* MARQUEE */
+document.addEventListener("DOMContentLoaded",()=>{const t=document.getElementById("marquee-track");if(!t)return;t.innerHTML+=t.innerHTML;let p=0,bs=0.6,sp=bs,dir=-1,lsy=window.scrollY,lsc=Date.now();function am(){p+=sp*dir;t.style.transform=`translateX(${p}px)`;const rp=t.scrollWidth/2;if(p<=-rp)p+=rp;if(p>=rp)p-=rp;requestAnimationFrame(am)}am();window.addEventListener("scroll",()=>{const now=Date.now(),d=now-lsc,sd=window.scrollY-lsy;if(sd>0)dir=-1;else if(sd<0)dir=1;const ss=Math.abs(sd)/Math.max(d,1);sp+=(bs+ss*0.25-sp)*0.1;lsy=window.scrollY;lsc=now});setInterval(()=>{if(Math.abs(sp-bs)>0.01)sp+=(bs-sp)*0.05},30)});
+
+/* SKEW BUTTONS */
+document.addEventListener("DOMContentLoaded",()=>{const eb=document.getElementById('engineer-btn'),db=document.getElementById('driver-btn');if(!eb||!db)return;let s={t:null,es:0,ds:0,eBg:249,eBo:20,eT:20,dBg:20,dBo:20,dT:249};function l(a,b,t){return a+(b-a)*t}function ab(){if(s.t==='engineer'){s.es=l(s.es,-13,0.1);s.eBg=l(s.eBg,20,0.1);s.eBo=l(s.eBo,20,0.1);s.eT=l(s.eT,249,0.1);s.ds=l(s.ds,0,0.1);s.dBg=l(s.dBg,20,0.1);s.dBo=l(s.dBo,20,0.1);s.dT=l(s.dT,249,0.1)}else if(s.t==='driver'){s.ds=l(s.ds,-13,0.1);s.dBg=l(s.dBg,249,0.1);s.dBo=l(s.dBo,20,0.1);s.dT=l(s.dT,20,0.1);s.es=l(s.es,0,0.1);s.eBg=l(s.eBg,249,0.1);s.eBo=l(s.eBo,20,0.1);s.eT=l(s.eT,20,0.1)}else{s.es=l(s.es,0,0.1);s.ds=l(s.ds,0,0.1);s.eBg=l(s.eBg,249,0.1);s.eBo=l(s.eBo,20,0.1);s.eT=l(s.eT,20,0.1);s.dBg=l(s.dBg,20,0.1);s.dBo=l(s.dBo,20,0.1);s.dT=l(s.dT,249,0.1)}eb.style.backgroundColor=`rgb(${s.eBg},0,0)`;eb.style.borderColor=`rgb(${s.eBo},${s.eBo+4},${s.eBo+10})`;eb.querySelector('.button-text').style.color=`rgb(${s.eT},0,0)`;db.style.backgroundColor=`rgb(${s.dBg},0,0)`;db.style.borderColor=`rgb(${s.dBo},${s.dBo+4},${s.dBo+10})`;db.querySelector('.button-text').style.color=`rgb(${s.dT},0,0)`;eb.style.transform=`skewX(${s.es}deg)`;eb.querySelector('.button-text').style.transform=`skewX(${-s.es}deg)`;db.style.transform=`skewX(${s.ds}deg)`;db.querySelector('.button-text').style.transform=`skewX(${-s.ds}deg)`;requestAnimationFrame(ab)}ab();eb.addEventListener('mouseenter',()=>s.t='engineer');eb.addEventListener('mouseleave',()=>s.t=null);db.addEventListener('mouseenter',()=>s.t='driver');db.addEventListener('mouseleave',()=>s.t=null)});
+
+/* GOAL REVEAL */
+document.addEventListener('DOMContentLoaded',()=>{const gw=document.querySelectorAll('.goal-word'),gc=document.querySelector('.goal-crosshair');ScrollTrigger.create({trigger:'.goal-section',start:'top 60%',end:'bottom 40%',onEnter:()=>{gw.forEach(w=>{setTimeout(()=>w.classList.add('visible'),+w.dataset.delay)});setTimeout(()=>gc.classList.add('visible'),500)},onLeaveBack:()=>{gw.forEach(w=>w.classList.remove('visible'));gc.classList.remove('visible')}})});
+
+/* SHOWCASE CROSSHAIR */
+document.addEventListener("DOMContentLoaded",()=>{const w=document.querySelector('.showcase-section'),ch=document.querySelector('.showcase-crosshair'),ib=document.querySelectorAll('.showcase-info-block');if(!w)return;let ia=false;function cc(){const r=w.getBoundingClientRect(),c=window.innerHeight/2,ic=c>=r.top&&c<=r.bottom;if(ic&&!ia){ia=true;ch.classList.add('visible');ib.forEach(b=>{setTimeout(()=>b.classList.add('visible'),700+(+b.dataset.delay||0))})}if(!ic&&ia){ia=false;ch.classList.remove('visible');ib.forEach(b=>b.classList.remove('visible'))}}window.addEventListener("scroll",cc);window.addEventListener("resize",cc);cc()});
+
+/* FAQ */
+document.addEventListener('DOMContentLoaded',()=>{document.querySelectorAll('.faq-item').forEach(item=>{const q=item.querySelector('.faq-question'),a=item.querySelector('.faq-answer'),inner=item.querySelector('.faq-answer-inner');q.addEventListener('click',()=>{const o=item.classList.contains('open');document.querySelectorAll('.faq-item').forEach(i=>{i.classList.remove('open');i.querySelector('.faq-answer').style.maxHeight='0'});if(!o){item.classList.add('open');a.style.maxHeight=inner.scrollHeight+'px'}})})});
+
+/* FOOTER */
+document.addEventListener('DOMContentLoaded',()=>{document.getElementById('footer-year').textContent=new Date().getFullYear();function uc(){const n=new Date(),ds=['SUN','MON','TUE','WED','THU','FRI','SAT'],d=ds[n.getDay()],h=String(n.getHours()).padStart(2,'0'),m=String(n.getMinutes()).padStart(2,'0'),s=String(n.getSeconds()).padStart(2,'0'),tz=-(n.getTimezoneOffset()/60),sg=tz>=0?'+':'';document.getElementById('footer-clock').textContent=`${d} ${h}:${m}:${s} (GMT${sg}${tz})`}uc();setInterval(uc,1000)});
+
+/* GSAP REVEALS */
+document.addEventListener('DOMContentLoaded',()=>{gsap.from('.about-heading-sm',{scrollTrigger:{trigger:'.about-section',start:'top 70%'},y:40,opacity:0,duration:0.8,ease:'power2.out'});gsap.from('.about-heading-lg',{scrollTrigger:{trigger:'.about-section',start:'top 65%'},y:60,opacity:0,duration:1,ease:'power2.out',delay:0.2});gsap.from('.about-text',{scrollTrigger:{trigger:'.about-section',start:'top 55%'},y:30,opacity:0,duration:0.8,ease:'power2.out',delay:0.4});gsap.from('.about-stats > div',{scrollTrigger:{trigger:'.about-stats',start:'top 80%'},y:30,opacity:0,duration:0.6,stagger:0.15,ease:'power2.out'});gsap.from('.values-card',{scrollTrigger:{trigger:'.values-section',start:'top 60%'},y:60,opacity:0,duration:0.8,stagger:0.3,ease:'power2.out'});gsap.from('.cta-heading',{scrollTrigger:{trigger:'.cta-section',start:'top 60%'},y:60,opacity:0,duration:1,ease:'power2.out'});gsap.from('.cta-text',{scrollTrigger:{trigger:'.cta-section',start:'top 50%'},y:30,opacity:0,duration:0.8,ease:'power2.out',delay:0.3});gsap.from('.btn-wrapper',{scrollTrigger:{trigger:'.cta-section',start:'top 45%'},y:30,opacity:0,duration:0.8,ease:'power2.out',delay:0.5});gsap.from('.team-img-wrapper',{scrollTrigger:{trigger:'.team-section',start:'top 60%'},x:-60,opacity:0,duration:1,ease:'power2.out'});gsap.from('.team-right > *',{scrollTrigger:{trigger:'.team-section',start:'top 55%'},y:40,opacity:0,duration:0.7,stagger:0.15,ease:'power2.out'})});
+</script>
+</body>
+</html>
